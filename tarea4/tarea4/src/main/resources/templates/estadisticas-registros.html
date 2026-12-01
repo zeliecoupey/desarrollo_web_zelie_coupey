@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas de registros</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js" defer></script>
+    <script src="/js/estadisticas-registros.js" defer></script>
+</head>
+<body>
+    <main>
+        <nav class="menu" aria-label="Navegación">
+            <a href="/">Buscador</a>
+        </nav>
+
+        <h1>Estadísticas de registros</h1>
+
+        <p id="resumen" role="status" aria-live="polite">Cargando estadísticas...</p>
+
+        <div class="grafico">
+            <canvas id="grafico-registros" role="img"
+                    aria-label="Gráfico de registros vigentes y eliminados"></canvas>
+        </div>
+    </main>
+</body>
+</html>

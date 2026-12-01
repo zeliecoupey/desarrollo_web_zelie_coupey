@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes de log</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <main>
+        <nav class="menu" aria-label="Navegación">
+            <a href="/">Buscador</a>
+            <a href="/estadisticas-registros">Estadísticas de registros</a>
+        </nav>
+
+        <h1>Mensajes de log</h1>
+
+        <p th:if="${logs.isEmpty()}">Aún no hay mensajes en el log.</p>
+
+        <div class="tabla-contenedor" th:unless="${logs.isEmpty()}">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Mensaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="l : ${logs}">
+                        <td th:text="${l.id}"></td>
+                        <td th:text="${l.fechaFormateada}"></td>
+                        <td th:text="${l.mensaje}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

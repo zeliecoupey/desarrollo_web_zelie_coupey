@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de registros</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+    <script src="/js/admin-registros.js" defer></script>
+</head>
+<body>
+    <main th:attr="data-csrf-token=${_csrf.token},data-csrf-header=${_csrf.headerName}">
+        <nav class="menu" aria-label="Navegación">
+            <a href="/">Buscador</a>
+            <a href="/estadisticas-registros">Estadísticas de registros</a>
+            <a href="/mensajes-log">Mensajes de log</a>
+        </nav>
+
+        <h1>Administrador de registros</h1>
+
+        <p id="mensaje" role="status" aria-live="polite"
+           th:text="${registros.isEmpty()} ? 'No hay registros vigentes.' : ''"></p>
+
+        <div class="galeria" id="galeria">
+            <article class="tarjeta" th:each="r : ${registros}"
+                     th:id="'registro-' + ${r.id}">
+                <img th:unless="${r.video}"
+                     th:src="@{/archivos/{id}(id=${r.id})}"
+                     th:alt="'Fotografía del avistamiento del ' + ${r.fechaHora}">
+                <video th:if="${r.video}" controls preload="metadata">
+                    <source th:src="@{/archivos/{id}(id=${r.id})}"
+                            th:type="${r.mimetype}">
+                </video>
+                <dl>
+                    <dt>Fecha y hora</dt>
+                    <dd th:text="${r.fechaHora}"></dd>
+                    <dt>Comuna</dt>
+                    <dd th:text="${r.comuna}"></dd>
+                    <dt>Correo</dt>
+                    <dd th:text="${r.email}"></dd>
+                </dl>
+                <button type="button" class="btn-eliminar"
+                        th:attr="data-id=${r.id}">Eliminar</button>
+            </article>
+        </div>
+
+        <dialog id="dialogo-eliminar" aria-labelledby="titulo-dialogo">
+            <form id="form-eliminar">
+                <h2 id="titulo-dialogo">Eliminar registro</h2>
+                <label for="motivo">Motivo de eliminación (entre 5 y 200 caracteres)</label>
+                <textarea id="motivo" name="motivo" rows="4" maxlength="200"
+                          required></textarea>
+                <p id="error-motivo" class="error" role="alert"></p>
+                <div class="acciones">
+                    <button type="button" id="cancelar">Cancelar</button>
+                    <button type="submit" class="btn-eliminar">Continuar</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
